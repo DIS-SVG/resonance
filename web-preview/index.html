@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="desk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RESONANCE — Open Sound Archive &amp; Player</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2317191a'/%3E%3Crect x='6' y='6' width='52' height='52' fill='none' stroke='%23f78522' stroke-width='4'/%3E%3Crect x='17' y='26' width='6' height='16' fill='%23f78522'/%3E%3Crect x='27' y='17' width='6' height='32' fill='%23ebe9e4'/%3E%3Crect x='37' y='21' width='6' height='24' fill='%23a4c29f'/%3E%3C/svg%3E" />
+  <meta name="description" content="Free open-source music dossier &amp; player featuring Audius, Internet Archive, Radio Browser, Jamendo CC, iTunes previews, and Spotify OAuth PKCE." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Continuous marquee ticker echoing repo-archive -->
+  <div class="marquee-wrap" aria-hidden="true">
+    <div class="marquee-track">
+      <span>✦ RESONANCE OPEN AUDIO</span>
+      <span>✦ AUDIUS FULL TRACKS</span>
+      <span>✦ ARCHIVE.ORG CONCERTS</span>
+      <span>✦ LIVE INTERNET RADIO</span>
+      <span>✦ JAMENDO CREATIVE COMMONS</span>
+      <span>✦ SPOTIFY OAUTH PKCE</span>
+      <span>✦ ZERO ADS · ZERO TRACKING</span>
+      <span>✦ MIT · APACHE-2.0 · GPL-3.0</span>
+      <span>✦ RESONANCE OPEN AUDIO</span>
+      <span>✦ AUDIUS FULL TRACKS</span>
+      <span>✦ ARCHIVE.ORG CONCERTS</span>
+      <span>✦ LIVE INTERNET RADIO</span>
+      <span>✦ JAMENDO CREATIVE COMMONS</span>
+      <span>✦ SPOTIFY OAUTH PKCE</span>
+      <span>✦ ZERO ADS · ZERO TRACKING</span>
+      <span>✦ MIT · APACHE-2.0 · GPL-3.0</span>
+    </div>
+  </div>
+
+  <div class="stage">
+    <!-- Left Editorial Hero Companion Panel (repo-archive aesthetic) -->
+    <aside class="studio-info" aria-label="About Resonance">
+      <div class="kicker-row">
+        <span class="ink-stamp sage">@OPENMUSIC</span>
+        <span class="kicker-text">CHAPTER 01 · SOUND DOSSIER</span>
+      </div>
+
+      <h1 class="hero-display">
+        EVERY WAVE.<br />
+        <span class="hero-orange">FREE &amp;</span><br />
+        OPEN SOURCE.
+      </h1>
+
+      <p class="hero-editorial">
+        An interactive audio command desk for bundled WAV masters, local device libraries, Audius full tracks, Internet Archive concerts, global live radio, Jamendo CC, iTunes previews, and your own Spotify playlists via PKCE.
+      </p>
+
+      <!-- Tilted Paper Dossier Index Card with offset white outline frame -->
+      <div class="dossier-frame-wrap">
+        <div class="dossier-outline" aria-hidden="true"></div>
+        <div class="paper-sheet dossier-index">
+          <div class="dossier-head">
+            <span class="mono-meta">SOUND INDEX · 2026</span>
+            <span class="index-dot"></span>
+          </div>
+          <div class="dossier-grid">
+            <div class="kpi">
+              <strong id="kpiTracks" class="kpi-num">3</strong>
+              <span class="kpi-label">LOCAL &amp; DEMO</span>
+            </div>
+            <div class="kpi">
+              <strong class="kpi-num green">6</strong>
+              <span class="kpi-label">CATALOGS</span>
+            </div>
+            <div class="kpi">
+              <strong id="kpiPlaylists" class="kpi-num red">1</strong>
+              <span class="kpi-label">PLAYLISTS</span>
+            </div>
+            <div class="kpi">
+              <strong id="kpiFavs" class="kpi-num orange">1</strong>
+              <span class="kpi-label">FAVORITES</span>
+            </div>
+          </div>
+          <div class="dossier-foot">
+            <span class="ink-stamp green small-stamp">NO ADS · OPEN</span>
+            <span class="mono-meta">MIT / APACHE / GPL</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-cta-row">
+        <button id="heroOpenDiscoverBtn" class="cta-cut" type="button">OPEN DISCOVER →</button>
+        <div class="circle-arrow-cta" id="heroPlayDemoBtn" role="button" tabindex="0">
+          <span class="display-mini">PLAY DEMO</span>
+          <span class="circle-dot">→</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Right Interactive Player Device Shell -->
+    <main class="device-shell" aria-label="Resonance app preview">
+      <div class="status-bar" aria-hidden="true">
+        <span id="statusClock">9:48</span>
+        <span class="status-pill">SOUND DESK · V1.0</span>
+      </div>
+
+      <div class="screen-viewport">
+        <!-- LIBRARY TAB -->
+        <section id="tab-library" class="screen active" aria-label="Library">
+          <header class="screen-header row-between">
+            <div>
+              <span class="section-kicker">DOSSIER 01</span>
+              <h2 class="display-title">RESONANCE</h2>
+              <p id="librarySubtitle" class="mono-sub">3 TRACKS · OPEN SOURCE &amp; AD-FREE</p>
+            </div>
+            <span class="ink-stamp orange tiny-stamp">HI-FI</span>
+          </header>
+
+          <div class="search-wrap">
+            <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 5 1.49-1.49-5-5Zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14Z"/></svg>
+            <input id="searchInput" type="search" placeholder="SEARCH TRACKS, ARTISTS, ALBUMS…" aria-label="Search tracks" />
+            <button id="clearSearchBtn" class="icon-btn tiny hidden" type="button" aria-label="Clear search">✕</button>
+          </div>
+
+          <div class="paper-sheet import-plate">
+            <div class="import-copy">
+              <strong class="mono-bold">LOAD LOCAL FILES</strong>
+              <span class="editorial-sm">MP3, FLAC, WAV, or OGG — stays offline in your browser.</span>
+            </div>
+            <label class="cta-cut small file-label" for="localFileInput">+ ADD</label>
+            <input id="localFileInput" type="file" accept="audio/*" multiple hidden />
+          </div>
+
+          <div id="recentSection" class="subsection hidden">
+            <h3 class="section-heading">RECENTLY PLAYED</h3>
+            <div id="recentStrip" class="recent-strip"></div>
+          </div>
+
+          <div class="action-row">
+            <button id="playAllBtn" class="cta-cut full-w" type="button">▶ PLAY ALL</button>
+            <button id="shuffleAllBtn" class="btn-plate full-w" type="button">⇄ SHUFFLE</button>
+          </div>
+
+          <div id="sortChips" class="chip-row" role="tablist" aria-label="Sort tracks"></div>
+          <div id="trackList" class="track-list" role="list"></div>
+        </section>
+
+        <!-- DISCOVER TAB -->
+        <section id="tab-discover" class="screen desk-burgundy" aria-label="Discover">
+          <header class="screen-header row-between">
+            <div>
+              <span class="section-kicker">DOSSIER 02 · STREAMING</span>
+              <h2 class="display-title">DISCOVER</h2>
+              <p id="discoverSubtitle" class="mono-sub">FREE FULL-LENGTH SONGS VIA AUDIUS</p>
+            </div>
+            <span class="ink-stamp green tiny-stamp">OPEN API</span>
+          </header>
+
+          <div id="discoverSourceChips" class="chip-row" role="tablist" aria-label="Catalog source"></div>
+
+          <div class="discover-search-row">
+            <div class="search-wrap" style="flex:1">
+              <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 5 1.49-1.49-5-5Zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14Z"/></svg>
+              <input id="discoverSearchInput" type="search" placeholder="SEARCH CATALOG…" aria-label="Search online catalog" />
+            </div>
+            <button id="discoverGoBtn" class="cta-cut small" type="button">GO</button>
+          </div>
+
+          <div id="discoverGenreChips" class="chip-row"></div>
+
+          <div id="discoverNotice" class="paper-sheet notice-plate">
+            <span id="discoverNoticeText" class="editorial-sm">Streams full-length songs freely from independent creators via Audius.</span>
+          </div>
+
+          <!-- Optional credential/OAuth panel for Jamendo & Spotify PKCE -->
+          <div id="discoverAuthPanel" class="paper-sheet auth-plate hidden"></div>
+
+          <div id="discoverResults" class="track-list" role="list"></div>
+        </section>
+
+        <!-- PLAYLISTS TAB -->
+        <section id="tab-playlists" class="screen" aria-label="Playlists">
+          <div id="playlistsOverview">
+            <header class="screen-header row-between">
+              <div>
+                <span class="section-kicker">DOSSIER 03</span>
+                <h2 class="display-title">PLAYLISTS</h2>
+                <p class="mono-sub">OFFLINE ARCHIVE COLLECTIONS</p>
+              </div>
+              <button id="newPlaylistBtn" class="cta-cut small" type="button">+ NEW</button>
+            </header>
+            <div id="playlistsContainer" class="playlist-cards"></div>
+          </div>
+
+          <div id="playlistDetail" class="hidden">
+            <header class="detail-header">
+              <button id="playlistBackBtn" class="icon-btn" type="button" aria-label="Back to playlists">
+                <svg viewBox="0 0 24 24" class="icon"><path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12Z"/></svg>
+              </button>
+              <div class="detail-meta">
+                <h2 id="playlistDetailTitle" class="display-sm">PLAYLIST</h2>
+                <p id="playlistDetailCount" class="mono-sub">0 TRACKS</p>
+              </div>
+              <button id="playlistRenameBtn" class="icon-btn hidden" type="button" aria-label="Rename playlist" title="Rename">✎</button>
+              <button id="playlistDeleteBtn" class="icon-btn hidden" type="button" aria-label="Delete playlist" title="Delete">🗑</button>
+            </header>
+            <button id="playPlaylistBtn" class="cta-cut full-w" type="button">▶ PLAY PLAYLIST</button>
+            <div id="playlistTracksList" class="track-list spaced-top"></div>
+          </div>
+        </section>
+
+        <!-- EQUALIZER TAB -->
+        <section id="tab-equalizer" class="screen desk-burgundy" aria-label="Equalizer">
+          <header class="screen-header row-between">
+            <div>
+              <span class="section-kicker">DOSSIER 04 · AUDIOFX</span>
+              <h2 class="display-title">EQUALIZER</h2>
+              <p id="eqStatusText" class="mono-sub">LIVE WEB AUDIO API ACTIVE</p>
+            </div>
+            <label class="switch" aria-label="Toggle equalizer">
+              <input id="eqEnabledToggle" type="checkbox" checked />
+              <span class="slider-toggle"></span>
+            </label>
+          </header>
+
+          <div class="viz-frame-card">
+            <canvas id="eqVisualizerCanvas" class="viz-canvas" width="380" height="132"></canvas>
+            <div id="eqVizStyles" class="chip-row compact spaced-top-xs"></div>
+          </div>
+
+          <div class="subsection">
+            <h3 class="section-heading">PRESETS</h3>
+            <div id="eqPresetChips" class="chip-row"></div>
+          </div>
+
+          <div class="paper-sheet eq-plate">
+            <h3 class="mono-bold">FREQUENCY BANDS</h3>
+            <div id="eqBandsContainer" class="eq-bands"></div>
+          </div>
+
+          <div class="paper-sheet eq-plate">
+            <h3 class="mono-bold">TONE &amp; SPEED</h3>
+            <div class="eq-band-row">
+              <div class="eq-label-row">
+                <span>BASS BOOST</span>
+                <span id="bassBoostValue" class="stamp-val">28%</span>
+              </div>
+              <input id="bassBoostSlider" type="range" min="0" max="1" step="0.01" value="0.28" aria-label="Bass Boost" />
+            </div>
+            <div class="eq-band-row">
+              <div class="eq-label-row">
+                <span>PLAYBACK SPEED</span>
+                <span id="speedValue" class="stamp-val">1.00x</span>
+              </div>
+              <input id="speedSlider" type="range" min="0.5" max="2.0" step="0.05" value="1.0" aria-label="Playback Speed" />
+            </div>
+          </div>
+        </section>
+
+        <!-- SETTINGS TAB -->
+        <section id="tab-settings" class="screen" aria-label="Settings">
+          <header class="screen-header">
+            <span class="section-kicker">DOSSIER 05 · CONFIG</span>
+            <h2 class="display-title">SETTINGS</h2>
+            <p class="mono-sub">THEME, KEYS, &amp; LICENSES</p>
+          </header>
+
+          <div class="paper-sheet eq-plate">
+            <h3 class="mono-bold">APPEARANCE</h3>
+            <div id="themeChips" class="chip-row compact"></div>
+            <h3 class="mono-bold spaced-top-xs">DEFAULT VISUALIZER</h3>
+            <div id="settingsVizChips" class="chip-row compact"></div>
+          </div>
+
+          <div class="paper-sheet eq-plate">
+            <h3 class="mono-bold">OPTIONAL CATALOG KEYS</h3>
+            <p class="editorial-sm">Keys stay strictly in your browser&apos;s localStorage — never uploaded anywhere.</p>
+            <label class="field-label" for="settingsJamendoInput">JAMENDO CLIENT ID (FREE CREATIVE COMMONS)</label>
+            <input id="settingsJamendoInput" class="dialog-input" type="text" placeholder="Paste Jamendo client_id…" />
+            <label class="field-label" for="settingsSpotifyInput">SPOTIFY DEVELOPER CLIENT ID (OAUTH PKCE)</label>
+            <input id="settingsSpotifyInput" class="dialog-input" type="text" placeholder="Paste Spotify Client ID…" />
+            <button id="saveApiKeysBtn" class="cta-cut small" type="button">SAVE KEYS</button>
+          </div>
+
+          <div class="paper-sheet eq-plate">
+            <h3 class="mono-bold">LIBRARY</h3>
+            <div class="setting-row">
+              <div>
+                <strong class="mono-bold">BUNDLED DEMO TRACKS</strong>
+                <p class="editorial-sm">3 original stereo WAV masters synthesized in Python.</p>
+              </div>
+              <label class="switch" aria-label="Show demo tracks">
+                <input id="showDemoToggle" type="checkbox" checked />
+                <span class="slider-toggle"></span>
+              </label>
+            </div>
+            <button id="clearHistoryBtn" class="btn-plate full-w spaced-top-xs" type="button">CLEAR LISTENING HISTORY</button>
+          </div>
+
+          <div class="paper-sheet eq-plate">
+            <div class="row-between">
+              <h3 class="mono-bold">ABOUT RESONANCE</h3>
+              <span class="ink-stamp green tiny-stamp">OPEN SRC</span>
+            </div>
+            <p class="editorial-sm">
+              Zero ads, zero tracking, zero telemetry. Native Android app in Kotlin + Jetpack Compose + Material 3 + Media3.
+            </p>
+            <p class="mono-sub dark-ink">MIT OR APACHE-2.0 OR GPL-3.0-ONLY</p>
+          </div>
+        </section>
+      </div>
+
+      <!-- Docked Paper-Plate MiniPlayer -->
+      <div id="miniPlayer" class="mini-player" role="region" aria-label="Mini player">
+        <div class="mini-row" id="miniOpenArea">
+          <img id="miniArtwork" class="mini-art" src="assets/cover_amber_drift.jpg" alt="Current track artwork" />
+          <div class="mini-info">
+            <div id="miniTitle" class="mini-title">Amber Drift</div>
+            <div id="miniArtist" class="mini-artist">Resonance Studio</div>
+          </div>
+          <button id="miniFavBtn" class="icon-btn dark" type="button" aria-label="Toggle favorite">♡</button>
+          <button id="miniPlayBtn" class="play-circle small" type="button" aria-label="Play or pause">▶</button>
+          <button id="miniNextBtn" class="icon-btn dark" type="button" aria-label="Next track">⏭</button>
+        </div>
+        <div class="mini-progress-track">
+          <div id="miniProgressBar" class="mini-progress-fill"></div>
+        </div>
+      </div>
+
+      <!-- Bottom Navigation -->
+      <nav class="bottom-nav five-tabs" aria-label="Main navigation">
+        <button class="nav-btn active" data-tab="library" type="button">
+          <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M20 2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2Zm-2 5h-3v5.5a2.5 2.5 0 1 1-2-2.45V5h5ZM4 6H2v14a2 2 0 0 0 2 2h14v-2H4Z"/></svg>
+          <span>LIBRARY</span>
+        </button>
+        <button class="nav-btn" data-tab="discover" type="button">
+          <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm2.19 12.19L6 18l3.81-8.19L18 6Zm-2.19-3.29a1.1 1.1 0 1 0 1.1 1.1 1.1 1.1 0 0 0-1.1-1.1Z"/></svg>
+          <span>DISCOVER</span>
+        </button>
+        <button class="nav-btn" data-tab="playlists" type="button">
+          <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M15 6H3v2h12Zm0 4H3v2h12Zm4 6v-4h-2v4h-4v2h4v4h2v-4h4v-2ZM3 16h8v-2H3Z"/></svg>
+          <span>LISTS</span>
+        </button>
+        <button class="nav-btn" data-tab="equalizer" type="button">
+          <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M10 20h4V4h-4Zm-6 0h4v-8H4ZM16 9v11h4V9Z"/></svg>
+          <span>EQ</span>
+        </button>
+        <button class="nav-btn" data-tab="settings" type="button">
+          <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M19.14 12.94a7.7 7.7 0 0 0 0-1.88l2.03-1.58a.5.5 0 0 0 .12-.61l-1.92-3.32a.5.5 0 0 0-.59-.22l-2.39.96a7.3 7.3 0 0 0-1.62-.94l-.36-2.54A.49.49 0 0 0 13.91 2h-3.82a.49.49 0 0 0-.49.41l-.36 2.54a7.3 7.3 0 0 0-1.62.94l-2.39-.96a.5.5 0 0 0-.59.22L2.72 8.47a.49.49 0 0 0 .12.61l2.03 1.58a7.7 7.7 0 0 0 0 1.88l-2.03 1.58a.5.5 0 0 0-.12.61l1.92 3.32a.5.5 0 0 0 .59.22l2.39-.96c.5.38 1.05.7 1.62.94l.36 2.54a.49.49 0 0 0 .49.41h3.82a.49.49 0 0 0 .49-.41l.36-2.54a7.3 7.3 0 0 0 1.62-.94l2.39.96a.5.5 0 0 0 .59-.22l1.92-3.32a.5.5 0 0 0-.12-.61ZM12 15.5A3.5 3.5 0 1 1 15.5 12 3.5 3.5 0 0 1 12 15.5Z"/></svg>
+          <span>CONFIG</span>
+        </button>
+      </nav>
+
+      <!-- Full-screen Now Playing Overlay -->
+      <div id="nowPlayingModal" class="now-playing hidden" role="dialog" aria-modal="true" aria-label="Now Playing">
+        <div class="np-top">
+          <button id="npCloseBtn" class="icon-btn" type="button" aria-label="Minimize">⌄</button>
+          <div class="np-heading">
+            <span id="npBadge" class="np-badge">BUNDLED DEMO</span>
+            <strong id="npAlbum" class="editorial-sm light-ink">Open Waves Vol. I</strong>
+          </div>
+          <button id="npQueueToggleBtn" class="icon-btn" type="button" aria-label="Toggle queue">≡</button>
+        </div>
+
+        <div class="np-mode-strip" role="tablist" aria-label="Now Playing view">
+          <button class="chip selected" data-npview="cover" type="button">COVER</button>
+          <button class="chip" data-npview="lyrics" type="button">LYRICS</button>
+          <button class="chip" data-npview="video" type="button">VIDEO</button>
+          <button class="chip" data-npview="viz" type="button">VIZ</button>
+        </div>
+
+        <div class="np-hero">
+          <div id="npCoverFrame" class="np-cover-frame">
+            <div class="np-outline" aria-hidden="true"></div>
+            <img id="npArtwork" class="np-art" src="assets/cover_amber_drift.jpg" alt="Album cover" />
+          </div>
+          <div id="npLyricsWrap" class="paper-sheet np-lyrics hidden">
+            <div class="row-between">
+              <span id="npLyricsBadge" class="ink-stamp green tiny-stamp">ORIGINAL · DEMO</span>
+              <span class="mono-meta" id="npLyricsTrack">AMBER DRIFT</span>
+            </div>
+            <div id="npLyricsList" class="lyrics-scroll"></div>
+          </div>
+          <div id="npVideoWrap" class="np-video-wrap hidden">
+            <div class="row-between" style="width:100%">
+              <span class="ink-stamp orange tiny-stamp">PUBLIC DOMAIN · ARCHIVE.ORG</span>
+              <button id="npVideoNextBtn" class="btn-plate" style="padding:4px 9px" type="button">NEXT CLIP</button>
+            </div>
+            <div class="video-stage">
+              <video id="npVideoEl" class="np-video-el hidden" autoplay muted loop playsinline></video>
+              <p id="npVideoStatus" class="mono-sub">LOADING PUBLIC-DOMAIN CLIP…</p>
+            </div>
+            <p id="npVideoTitle" class="mono-sub" style="text-align:center"></p>
+          </div>
+          <div id="npVizWrap" class="np-viz-wrap hidden">
+            <canvas id="npVisualizerCanvas" class="viz-canvas tall" width="360" height="260"></canvas>
+            <span class="mono-sub" id="npVizCaption">REAL-TIME SPECTRUM</span>
+            <div id="npVizStyles" class="chip-row compact"></div>
+          </div>
+          <div id="npQueueWrap" class="paper-sheet np-queue hidden">
+            <h3 class="mono-bold">UP NEXT QUEUE</h3>
+            <div id="npQueueList" class="queue-list"></div>
+          </div>
+        </div>
+
+        <div class="np-meta">
+          <div class="np-titles">
+            <h2 id="npTitle">AMBER DRIFT</h2>
+            <p id="npArtist">Resonance Studio · Ambient</p>
+          </div>
+          <button id="npFavBtn" class="icon-btn" type="button" aria-label="Favorite">♡</button>
+          <button id="npAddPlBtn" class="icon-btn" type="button" aria-label="Add to playlist">＋</button>
+        </div>
+
+        <div class="np-seek">
+          <input id="seekSlider" type="range" min="0" max="1000" value="0" aria-label="Seek track" />
+          <div class="time-row">
+            <span id="elapsedLabel">0:00</span>
+            <span id="durationLabel">0:20</span>
+          </div>
+        </div>
+
+        <div class="np-transport">
+          <button id="shuffleBtn" class="icon-btn" type="button" aria-label="Shuffle">⇄</button>
+          <button id="prevBtn" class="icon-btn big" type="button" aria-label="Previous">⏮</button>
+          <button id="playPauseBtn" class="play-circle large" type="button" aria-label="Play or pause">▶</button>
+          <button id="nextBtn" class="icon-btn big" type="button" aria-label="Next">⏭</button>
+          <button id="repeatBtn" class="icon-btn" type="button" aria-label="Repeat mode">↻</button>
+        </div>
+
+        <div class="np-utils">
+          <button id="npOpenFullBtn" class="text-btn active" type="button">FULL ↗</button>
+          <button id="npSpeedBtn" class="text-btn" type="button">1x</button>
+          <button id="npTimerBtn" class="text-btn" type="button">TIMER</button>
+          <button id="npEqJumpBtn" class="text-btn" type="button">EQ</button>
+        </div>
+      </div>
+
+      <!-- Simple Dossier Dialog -->
+      <div id="dialogOverlay" class="dialog-overlay hidden" role="dialog" aria-modal="true">
+        <div class="paper-sheet dialog-box">
+          <h3 id="dialogTitle" class="display-sm">DIALOG</h3>
+          <div id="dialogBody"></div>
+          <div id="dialogActions" class="dialog-actions"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Torn-paper bottom divider echoing repo-archive -->
+  <div class="torn-divider" aria-hidden="true"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

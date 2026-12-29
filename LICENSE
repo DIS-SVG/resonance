@@ -1,0 +1,16 @@
+Resonance Open Source Music Player
+Copyright (c) 2026 Resonance Contributors
+
+Resonance is triple-licensed. You may use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of this software under the terms of
+ANY ONE of the following licenses, at your option:
+
+  1. MIT License             — see LICENSE-MIT
+  2. Apache License 2.0      — see LICENSE-APACHE
+  3. GNU GPL v3.0            — see LICENSE-GPLv3
+
+SPDX-License-Identifier: MIT OR Apache-2.0 OR GPL-3.0-only
+
+Bundled demonstration audio tracks and cover artwork generated for this
+repository are released under the same triple-license terms (and are free to
+reuse with attribution or under CC0/MIT).
